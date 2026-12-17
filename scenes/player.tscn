@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://c3ta5wpdy7klb"]
+
+[ext_resource type="Script" uid="uid://dqmqnqimaunh7" path="res://scripts/player.gd" id="1_g2els"]
+[ext_resource type="Texture2D" uid="uid://be7l5j83q65gp" path="res://assets/flappy_bird_assets/bird1.png" id="2_g2els"]
+[ext_resource type="Texture2D" uid="uid://cs3nwm6acth2c" path="res://assets/flappy_bird_assets/bird2.png" id="3_dqkch"]
+[ext_resource type="Texture2D" uid="uid://tm03mrkrjnjk" path="res://assets/flappy_bird_assets/bird3.png" id="4_qlg0r"]
+[ext_resource type="AudioStream" uid="uid://dd7ses0ggskbd" path="res://assets/jump.wav" id="5_qlg0r"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vlew8"]
+size = Vector2(51, 33)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_vlew8"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_g2els")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_dqkch")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_qlg0r")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 10.0
+}]
+
+[node name="Player" type="CharacterBody2D" unique_id=879838626]
+motion_mode = 1
+script = ExtResource("1_g2els")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=121881449]
+position = Vector2(0.5, 0.5)
+shape = SubResource("RectangleShape2D_vlew8")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1999413289]
+offset = Vector2(300, 0)
+limit_top = 0
+limit_bottom = 936
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=364520518]
+sprite_frames = SubResource("SpriteFrames_vlew8")
+autoplay = "default"
+
+[node name="FlapSound" type="AudioStreamPlayer2D" parent="." unique_id=1619151553]
+stream = ExtResource("5_qlg0r")

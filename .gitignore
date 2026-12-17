@@ -1,3 +1,5 @@
 # Godot 4+ specific ignores
 .godot/
 /android/
+flappy-santa.zip
+/flappy-santa-web

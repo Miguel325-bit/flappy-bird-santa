@@ -1,0 +1,74 @@
+[gd_scene format=3 uid="uid://dfya7m8l362xr"]
+
+[ext_resource type="Script" uid="uid://cnb6o7bhbicc6" path="res://scripts/main.gd" id="1_jyhfs"]
+[ext_resource type="PackedScene" uid="uid://c3ta5wpdy7klb" path="res://scenes/player.tscn" id="1_o5qli"]
+[ext_resource type="Texture2D" uid="uid://decvdv6rr7885" path="res://assets/flappy_bird_assets/bg.png" id="2_0wfyh"]
+[ext_resource type="Texture2D" uid="uid://c5mbfo3ik1g21" path="res://assets/flappy_bird_assets/ground.png" id="4_tbgi4"]
+[ext_resource type="AudioStream" uid="uid://6cjy5fl52gd8" path="res://assets/point.wav" id="5_tbgi4"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vlew8"]
+size = Vector2(3000, 168)
+
+[sub_resource type="LabelSettings" id="LabelSettings_bekt7"]
+font_size = 64
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_8jhjc"]
+font_size = 32
+
+[node name="Main" type="Node2D" unique_id=1892657424]
+script = ExtResource("1_jyhfs")
+
+[node name="BG" type="Parallax2D" parent="." unique_id=1971598845]
+repeat_size = Vector2(864, 0)
+repeat_times = 3
+
+[node name="Sprite2D" type="Sprite2D" parent="BG" unique_id=84489725]
+texture = ExtResource("2_0wfyh")
+centered = false
+
+[node name="GroundScroll" type="Parallax2D" parent="." unique_id=987419536]
+repeat_size = Vector2(864, 0)
+repeat_times = 3
+
+[node name="Sprite2D" type="Sprite2D" parent="GroundScroll" unique_id=1812585319]
+texture = ExtResource("4_tbgi4")
+centered = false
+offset = Vector2(0, 768)
+
+[node name="Borders" type="StaticBody2D" parent="." unique_id=38563693]
+
+[node name="Ceiling" type="CollisionShape2D" parent="Borders" unique_id=1304716968]
+position = Vector2(0, -84)
+shape = SubResource("RectangleShape2D_vlew8")
+
+[node name="floor" type="CollisionShape2D" parent="Borders" unique_id=2090772685]
+position = Vector2(0, 852)
+shape = SubResource("RectangleShape2D_vlew8")
+
+[node name="Player" parent="." unique_id=879838626 instance=ExtResource("1_o5qli")]
+position = Vector2(0, 384)
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=604308313]
+
+[node name="ScoreLabel" type="Label" parent="UI" unique_id=1353887028]
+offset_top = 40.0
+offset_right = 864.0
+offset_bottom = 120.0
+text = "0"
+label_settings = SubResource("LabelSettings_bekt7")
+horizontal_alignment = 1
+
+[node name="MessageLabel" type="Label" parent="UI" unique_id=519556661]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "¡Presiona espacio para saltar!"
+label_settings = SubResource("LabelSettings_8jhjc")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PointSound" type="AudioStreamPlayer" parent="." unique_id=985841443]
+stream = ExtResource("5_tbgi4")
